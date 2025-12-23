@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Deal Room | Inside The Circle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --gray-dark: #1a1a1a;
+            --gray-medium: #2d2d2d;
+            --gray-light: #404040;
+            --silver: #C0C0C0;
+            --platinum: #E5E4E2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--platinum);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--white), var(--platinum));
+            color: var(--black);
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 8rem 3rem 6rem;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(192, 192, 192, 0.08) 0%, transparent 50%),
+                linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100px 100px;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--white);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-out 0.3s both;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5.5rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: 3px;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--platinum);
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 1rem;
+            color: var(--silver);
+        }
+
+        .hero-feature svg {
+            width: 20px;
+            height: 20px;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: linear-gradient(135deg, var(--white), var(--platinum));
+            color: var(--black);
+            padding: 1.3rem 3rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(255, 255, 255, 0.5);
+        }
+
+        .hero-note {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: rgba(192, 192, 192, 0.6);
+            font-style: italic;
+            animation: fadeIn 1s ease-out 1.2s both;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 8rem 3rem;
+            position: relative;
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border: 1px solid var(--white);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .section-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--platinum);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background: linear-gradient(180deg, var(--black) 0%, var(--gray-dark) 100%);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .benefit-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(192, 192, 192, 0.03));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 8px;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--white);
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.2);
+        }
+
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--white), var(--silver));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .benefit-icon svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--black);
+        }
+
+        .benefit-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card p {
+            color: var(--platinum);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Products Section */
+        .products {
+            background: var(--black);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(45, 45, 45, 0.5));
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            padding: 3rem;
+            border-radius: 12px;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card.featured {
+            border-color: var(--white);
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.3);
+        }
+
+        .product-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 60px rgba(255, 255, 255, 0.25);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--white), var(--silver));
+            color: var(--black);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.4);
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .product-price {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price span {
+            font-size: 1.1rem;
+            color: var(--silver);
+        }
+
+        .product-description {
+            color: var(--platinum);
+            line-height: 1.8;
+            margin: 1.5rem 0 2rem;
+            font-size: 1.05rem;
+        }
+
+        .product-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .product-features li {
+            padding: 0.8rem 0;
+            color: var(--platinum);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1rem;
+        }
+
+        .product-features li::before {
+            content: '→';
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .product-roi {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--white);
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin: 2rem 0;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .product-roi strong {
+            color: var(--white);
+            font-size: 1.2rem;
+        }
+
+        .product-cta {
+            display: block;
+            text-align: center;
+            background: linear-gradient(135deg, var(--white), var(--platinum));
+            color: var(--black);
+            padding: 1.2rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 2rem;
+        }
+
+        .product-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Member Wins Section */
+        .wins {
+            background: linear-gradient(180deg, var(--black) 0%, rgba(45, 45, 45, 0.5) 100%);
+        }
+
+        .wins-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+        }
+
+        .win-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(64, 64, 64, 0.3));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 8px;
+        }
+
+        .win-stat {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .win-label {
+            color: var(--silver);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .win-description {
+            color: var(--platinum);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .win-member {
+            color: var(--silver);
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: var(--black);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--white), var(--silver));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--black);
+            margin: 0 auto 2rem;
+            font-family: 'Playfair Display', serif;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .step h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .step p {
+            color: var(--platinum);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(180deg, var(--black) 0%, var(--gray-dark) 100%);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 3rem;
+        }
+
+        .testimonial {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(45, 45, 45, 0.5));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 8px;
+        }
+
+        .testimonial-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: var(--platinum);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--white), var(--silver));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--black);
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .author-info h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .author-info p {
+            color: var(--silver);
+            font-size: 0.9rem;
+        }
+
+        /* Exclusivity Section */
+        .exclusivity {
+            background: var(--black);
+            text-align: center;
+        }
+
+        .exclusivity-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .exclusivity-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--white), var(--silver));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.3);
+        }
+
+        .exclusivity-icon svg {
+            width: 50px;
+            height: 50px;
+            stroke: var(--black);
+        }
+
+        .exclusivity p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: var(--platinum);
+            margin-bottom: 1.5rem;
+        }
+
+        .exclusivity-criteria {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .criterion {
+            text-align: center;
+        }
+
+        .criterion-icon {
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .criterion p {
+            font-size: 1rem;
+            color: var(--silver);
+        }
+
+        /* FAQ Section */
+        .faq {
+            background: linear-gradient(180deg, var(--black) 0%, var(--gray-dark) 100%);
+        }
+
+        .faq-list {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(45, 45, 45, 0.5));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .faq-question {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .faq-answer {
+            color: var(--platinum);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Lead Magnet Section */
+        .lead-magnet {
+            background: linear-gradient(135deg, var(--gray-medium), var(--gray-light));
+            padding: 6rem 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .lead-magnet::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.1), transparent 70%);
+        }
+
+        .lead-magnet-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .lead-magnet h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .lead-magnet p {
+            font-size: 1.2rem;
+            color: var(--platinum);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .email-form input {
+            flex: 1;
+            padding: 1.2rem 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.6);
+            color: var(--white);
+            font-size: 1rem;
+        }
+
+        .email-form input::placeholder {
+            color: var(--silver);
+        }
+
+        .email-form button {
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, var(--white), var(--platinum));
+            color: var(--black);
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .email-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            padding: 4rem 3rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--platinum);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .footer-copyright {
+            color: var(--silver);
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+
+            .section-title {
+                font-size: 2.8rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+
+            .hero-features {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .benefits-grid,
+            .products-grid,
+            .wins-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .email-form {
+                flex-direction: column;
+            }
+
+            .nav-container {
+                padding: 1rem 1.5rem;
+            }
+
+            section {
+                padding: 5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">THE DEAL ROOM</div>
+            <ul class="nav-links">
+                <li><a href="#benefits">Benefits</a></li>
+                <li><a href="#products">Membership</a></li>
+                <li><a href="#wins">Member Wins</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <a href="https://whop.com/the-deal-room-644d/" class="nav-cta">REQUEST ACCESS</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">EXCLUSIVE MEMBERSHIP</div>
+            <h1>INSIDE THE CIRCLE</h1>
+            <p class="hero-subtitle">
+                Where ecommerce entrepreneurs leverage collective buying power, exclusive supplier deals, and insider partnerships to multiply their margins and accelerate growth.
+            </p>
+            <div class="hero-features">
+                <div class="hero-feature">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                    </svg>
+                    <span>6-Figure Savings</span>
+                </div>
+                <div class="hero-feature">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <span>Elite Network</span>
+                </div>
+                <div class="hero-feature">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                    <span>Vetted Members Only</span>
+                </div>
+            </div>
+            <a href="https://whop.com/the-deal-room-644d/" class="hero-cta">
+                JOIN THE CIRCLE
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+            </a>
+            <p class="hero-note">Limited membership · Application required</p>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="benefits">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-label">MEMBER ADVANTAGES</div>
+                <h2 class="section-title">What Members Get</h2>
+                <p class="section-subtitle">
+                    Access tangible benefits that directly impact your bottom line—from supplier discounts to partnership opportunities unavailable anywhere else.
+                </p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3>Exclusive Supplier Deals</h3>
+                    <p>Access pre-negotiated rates with premium suppliers—15-40% discounts on fulfillment, logistics, software, and services. Members report average savings of $50K+ annually.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                    </div>
+                    <h3>Collective Buying Power</h3>
+                    <p>Pool purchasing volume with other members to unlock wholesale pricing tiers impossible to reach alone. Access bulk deals on inventory, materials, and essential services.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3>Partnership Opportunities</h3>
+                    <p>Connect with vetted brands, agencies, and entrepreneurs for joint ventures, white-label opportunities, and strategic partnerships that accelerate growth.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3>Deal Flow Intelligence</h3>
+                    <p>Weekly insider reports on emerging opportunities, market inefficiencies, and arbitrage plays sourced by our deal-hunting team. First-mover advantage on proven strategies.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3>Private Member Network</h3>
+                    <p>24/7 access to a curated community of successful ecommerce entrepreneurs. Share insights, solve problems, and build relationships with operators doing $1M-$50M+ annually.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3>Priority Access & Support</h3>
+                    <p>Skip the line with priority onboarding to new supplier partnerships, first access to limited-time deals, and dedicated support to maximize your membership value.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-label">MEMBERSHIP OPTIONS</div>
+                <h2 class="section-title">Choose Your Access Level</h2>
+                <p class="section-subtitle">
+                    Select the membership that aligns with your business stage and growth objectives. Every tier delivers ROI within the first 90 days.
+                </p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card featured">
+                    <div class="product-badge">MOST POPULAR</div>
+                    <h3 class="product-name">The Circle</h3>
+                    <div class="product-price">$2,000<span>/year</span></div>
+                    <p class="product-description">
+                        Full VIP access to every supplier deal, partnership opportunity, and collective buy. The complete Deal Room experience for serious operators.
+                    </p>
+                    <ul class="product-features">
+                        <li>All exclusive supplier deals (15-40% discounts)</li>
+                        <li>Unlimited collective buying participation</li>
+                        <li>Weekly deal flow intelligence reports</li>
+                        <li>Partnership matchmaking & introductions</li>
+                        <li>Private member network & events</li>
+                        <li>Priority access to new opportunities</li>
+                        <li>Dedicated onboarding & support</li>
+                    </ul>
+                    <div class="product-roi">
+                        <strong>Average Member Savings: $73K/year</strong><br>
+                        3,650% ROI · Pays for itself in weeks
+                    </div>
+                    <a href="https://whop.com/the-deal-room-644d/the-circle-1c" class="product-cta">APPLY FOR THE CIRCLE</a>
+                </div>
+
+                <div class="product-card">
+                    <h3 class="product-name">Deal Flow</h3>
+                    <div class="product-price">$25<span>/month</span></div>
+                    <p class="product-description">
+                        Perfect for entrepreneurs who want insider intelligence and early access to emerging opportunities before they go mainstream.
+                    </p>
+                    <ul class="product-features">
+                        <li>Weekly deal flow reports</li>
+                        <li>Market intelligence & trends</li>
+                        <li>Opportunity alerts & analysis</li>
+                        <li>Community access (view-only)</li>
+                        <li>Monthly exclusive webinars</li>
+                    </ul>
+                    <div class="product-roi">
+                        <strong>One good deal pays for years</strong><br>
+                        Risk-free entry point
+                    </div>
+                    <a href="https://whop.com/the-deal-room-644d/deal-flow-59" class="product-cta">START DEAL FLOW</a>
+                </div>
+
+                <div class="product-card">
+                    <h3 class="product-name">Collective Buy Power</h3>
+                    <div class="product-price">$497<span>/one-time</span></div>
+                    <p class="product-description">
+                        Participate in group buys and unlock wholesale pricing on specific product categories, services, or limited-time opportunities.
+                    </p>
+                    <ul class="product-features">
+                        <li>Access to active collective buys</li>
+                        <li>Volume-based pricing tiers</li>
+                        <li>Supplier deal notifications</li>
+                        <li>Group buy coordination support</li>
+                        <li>12-month access period</li>
+                    </ul>
+                    <div class="product-roi">
+                        <strong>Save 20-35% on bulk purchases</strong><br>
+                        Perfect for specific needs
+                    </div>
+                    <a href="https://whop.com/the-deal-room-644d/collective-buy-power" class="product-cta">JOIN COLLECTIVE BUYS</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Member Wins Section -->
+    <section id="wins" class="wins">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-label">PROVEN RESULTS</div>
+                <h2 class="section-title">Member Success Stories</h2>
+                <p class="section-subtitle">
+                    Real savings, real partnerships, real growth—here's what members are achieving inside The Circle.
+                </p>
+            </div>
+            <div class="wins-grid">
+                <div class="win-card">
+                    <div class="win-stat">$127K</div>
+                    <div class="win-label">Annual Savings Unlocked</div>
+                    <p class="win-description">
+                        Secured a 25% discount on 3PL fulfillment and negotiated better terms with packaging supplier through collective buying. Total first-year savings exceeded $127,000.
+                    </p>
+                    <p class="win-member">— Sarah M., 7-Figure Beauty Brand</p>
+                </div>
+
+                <div class="win-card">
+                    <div class="win-stat">3 JVs</div>
+                    <div class="win-label">Strategic Partnerships Formed</div>
+                    <p class="win-description">
+                        Connected with three complementary brands through the network, resulting in cross-promotional campaigns that drove $430K in incremental revenue in Q4 alone.
+                    </p>
+                    <p class="win-member">— Marcus T., Supplement Company Owner</p>
+                </div>
+
+                <div class="win-card">
+                    <div class="win-stat">$82K</div>
+                    <div class="win-label">First-Year Cost Reduction</div>
+                    <p class="win-description">
+                        Leveraged member-only Shopify Plus deal (40% off), switched to discounted payment processor (0.5% lower fees), and cut ad agency costs through recommended partner.
+                    </p>
+                    <p class="win-member">— David L., Fashion & Apparel</p>
+                </div>
+
+                <div class="win-card">
+                    <div class="win-stat">18%</div>
+                    <div class="win-label">Margin Improvement</div>
+                    <p class="win-description">
+                        Participated in bulk inventory collective buy, securing pricing typically reserved for Fortune 500s. Margin improvement allowed for aggressive scaling without sacrificing profitability.
+                    </p>
+                    <p class="win-member">— Jennifer K., Home Goods Brand</p>
+                </div>
+
+                <div class="win-card">
+                    <div class="win-stat">$210K</div>
+                    <div class="win-label">White-Label Deal Revenue</div>
+                    <p class="win-description">
+                        Met manufacturer through partnership introductions, now white-labeling their successful product line. Deal generated $210K in first 6 months with 45% margins.
+                    </p>
+                    <p class="win-member">— Alex R., Multi-Brand Operator</p>
+                </div>
+
+                <div class="win-card">
+                    <div class="win-stat">$95K</div>
+                    <div class="win-label">Software & Tools Savings</div>
+                    <p class="win-description">
+                        Switched entire tech stack to member-negotiated rates: CRM, email platform, analytics tools, and automation software. Annual savings of $95K with better tools.
+                    </p>
+                    <p class="win-member">— Rachel P., DTC Health Brand</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-label">THE PROCESS</div>
+                <h2 class="section-title">How The Deal Room Works</h2>
+                <p class="section-subtitle">
+                    From application to accessing your first deal—here's your journey inside The Circle.
+                </p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Apply for Access</h3>
+                    <p>Submit your membership application. We review to ensure member alignment and maintain the elite status of our community.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Get Onboarded</h3>
+                    <p>Accepted members receive immediate access to the portal, supplier deal catalog, and private network. Personalized onboarding call within 48 hours.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Browse & Activate</h3>
+                    <p>Review available supplier deals, active collective buys, and partnership opportunities. Activate deals with one click—we handle introductions and negotiations.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Maximize Value</h3>
+                    <p>Engage with the community, participate in collective buys, receive weekly deal flow reports, and leverage priority access to new opportunities as they emerge.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-label">MEMBER VOICES</div>
+                <h2 class="section-title">What Members Are Saying</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <p class="testimonial-quote">
+                        "The fulfillment deal alone saved me $60K this year. The ROI is absurd. I've made connections worth 10x the membership fee. This isn't a community—it's a competitive advantage."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">TM</div>
+                        <div class="author-info">
+                            <h4>Tom Mitchell</h4>
+                            <p>$8M/year Outdoor Brand</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial">
+                    <p class="testimonial-quote">
+                        "I was skeptical about another membership, but The Deal Room is different. Real deals, real savings, real entrepreneurs. The partnership I formed here grew my business 40% last quarter."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">LP</div>
+                        <div class="author-info">
+                            <h4>Lisa Patterson</h4>
+                            <p>Founder, Premium Pet Products</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial">
+                    <p class="testimonial-quote">
+                        "The collective buying power is game-changing. I'm getting pricing I could never negotiate alone. Plus the network effects are incredible—deals lead to intros, intros lead to partnerships."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JC</div>
+                        <div class="author-info">
+                            <h4>James Chen</h4>
+                            <p>Multi-Brand Operator, $15M+</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial">
+                    <p class="testimonial-quote">
+                        "Best investment I've made in my business this year. The deal flow intelligence alone is worth 5x the membership. I'm seeing opportunities weeks before they hit the mainstream."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">NK</div>
+                        <div class="author-info">
+                            <h4>Nina Kapoor</h4>
+                            <p>Fashion & Accessories Brand</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exclusivity Section -->
+    <section class="exclusivity">
+        <div class="section-container">
+            <div class="exclusivity-content">
+                <div class="exclusivity-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </div>
+                <div class="section-header">
+                    <div class="section-label">MEMBERS ONLY</div>
+                    <h2 class="section-title">Not Everyone Gets In</h2>
+                </div>
+                <p>
+                    The Deal Room maintains its value through selective membership. We curate our community to ensure every member contributes to and benefits from the collective. Quality over quantity, always.
+                </p>
+                <p>
+                    We look for established ecommerce operators ($250K+ annual revenue), commitment to ethical business practices, and willingness to participate in the collective. If you're building something real and want access to deals that move the needle, you belong here.
+                </p>
+                <div class="exclusivity-criteria">
+                    <div class="criterion">
+                        <div class="criterion-icon">✓</div>
+                        <p>Verified Business</p>
+                    </div>
+                    <div class="criterion">
+                        <div class="criterion-icon">✓</div>
+                        <p>Growth Mindset</p>
+                    </div>
+                    <div class="criterion">
+                        <div class="criterion-icon">✓</div>
+                        <p>Community Contributor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-label">QUESTIONS ANSWERED</div>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3 class="faq-question">How quickly will I see ROI on my membership?</h3>
+                    <p class="faq-answer">Most members recover their investment within 30-60 days through their first supplier deal or collective buy. The average member saves $73K annually—that's a 3,650% return on a Circle membership. Even Deal Flow subscribers often recoup their investment from a single opportunity spotted in our weekly reports.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">How often do new deals become available?</h3>
+                    <p class="faq-answer">Our team sources 4-8 new supplier deals monthly, with 2-3 collective buying opportunities per quarter. Deal Flow members receive weekly intelligence reports covering emerging market opportunities. The supplier catalog includes 50+ pre-negotiated partnerships available immediately upon joining.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">What's the difference between The Circle and other memberships?</h3>
+                    <p class="faq-answer">The Circle provides tangible, measurable value through pre-negotiated deals and collective buying power—not just information or community access. Every benefit has a dollar value attached. You're not paying for motivation or networking alone; you're gaining access to financial instruments that directly impact your bottom line.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">Can I participate in collective buys without The Circle membership?</h3>
+                    <p class="faq-answer">Yes, through our Collective Buy Power option ($497). However, Circle members get priority access, better pricing tiers, and unlimited participation in all collective buys throughout the year. For businesses making multiple bulk purchases annually, The Circle typically delivers better value.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">What if I'm not accepted into The Circle?</h3>
+                    <p class="faq-answer">We approve 80% of applications. If your business doesn't meet current criteria, we'll provide feedback and invite you to reapply once you've hit key milestones. In the meantime, Deal Flow ($25/mo) offers an excellent entry point to start benefiting from our intelligence and network.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">How do I maximize my membership value?</h3>
+                    <p class="faq-answer">Start by activating 2-3 supplier deals in your first week—logistics, software, and payment processing typically deliver the fastest savings. Engage in the private network to discover partnership opportunities. Participate in monthly collective buys. Review weekly deal flow reports for emerging opportunities. Members who actively engage see 2-3x better results than passive members.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead Magnet Section -->
+    <section class="lead-magnet">
+        <div class="lead-magnet-content">
+            <h2>Get The Deal Room Insider Report</h2>
+            <p>
+                Discover the 7 most underutilized supplier relationships that could save your ecommerce business $50K+ this year. Free comprehensive guide for serious operators.
+            </p>
+            <form class="email-form">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">SEND MY REPORT</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">THE DEAL ROOM</div>
+            <div class="footer-links">
+                <a href="#benefits">Benefits</a>
+                <a href="#products">Membership</a>
+                <a href="#wins">Member Wins</a>
+                <a href="#faq">FAQ</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact</a>
+            </div>
+            <p class="footer-copyright">
+                © 2024 The Deal Room. All rights reserved. | Exclusive membership for ecommerce entrepreneurs.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
